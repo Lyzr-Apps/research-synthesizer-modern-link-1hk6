@@ -1,0 +1,41 @@
+{
+  "app_name": "AI Research Pulse",
+  "pattern": "manager-subagent",
+  "agents": {
+    "research_coordinator": {
+      "agent_id": "69a269f1ad98307a3fb278c1",
+      "name": "Research Coordinator",
+      "role": "manager",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "managed_agents": [
+        "69a269e2bac1ad931335b1fa",
+        "69a269e2e558069e826f03a9"
+      ]
+    },
+    "web_research_agent": {
+      "agent_id": "69a269e2bac1ad931335b1fa",
+      "name": "Web Research Agent",
+      "role": "sub-agent",
+      "provider": "Perplexity",
+      "model": "sonar-pro"
+    },
+    "report_synthesis_agent": {
+      "agent_id": "69a269e2e558069e826f03a9",
+      "name": "Report Synthesis Agent",
+      "role": "sub-agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1"
+    }
+  },
+  "manager_agent_id": "69a269f1ad98307a3fb278c1",
+  "knowledge_bases": [],
+  "schedules": [],
+  "capabilities": {
+    "voice": false,
+    "image_output": false,
+    "file_output": false,
+    "knowledge_base": false,
+    "scheduler": false
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Research Topic",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "research_coordinator",
+        "type": "Agent",
+        "label": "Research Coordinator (Manager)",
+        "nodeCategory": "agent",
+        "agent_id": "69a269f1ad98307a3fb278c1"
+      },
+      {
+        "id": "web_research_agent",
+        "type": "Agent",
+        "label": "Web Research Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a269e2bac1ad931335b1fa"
+      },
+      {
+        "id": "report_synthesis_agent",
+        "type": "Agent",
+        "label": "Report Synthesis Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a269e2e558069e826f03a9"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Research Report Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "research_coordinator"
+      },
+      {
+        "source": "research_coordinator",
+        "target": "web_research_agent"
+      },
+      {
+        "source": "research_coordinator",
+        "target": "report_synthesis_agent"
+      },
+      {
+        "source": "web_research_agent",
+        "target": "output_node"
+      },
+      {
+        "source": "report_synthesis_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "agents": {
+    "research_coordinator": {
+      "agent_id": "69a269f1ad98307a3fb278c1",
+      "name": "Research Coordinator",
+      "type": "manager",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "69a269e2bac1ad931335b1fa",
+        "69a269e2e558069e826f03a9"
+      ]
+    },
+    "web_research_agent": {
+      "agent_id": "69a269e2bac1ad931335b1fa",
+      "name": "Web Research Agent",
+      "type": "sub-agent",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    "report_synthesis_agent": {
+      "agent_id": "69a269e2e558069e826f03a9",
+      "name": "Report Synthesis Agent",
+      "type": "sub-agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95
+    }
+  }
+}

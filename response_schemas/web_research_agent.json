@@ -1,0 +1,34 @@
+{
+  "agent_name": "Web Research Agent",
+  "agent_id": "69a269e2bac1ad931335b1fa",
+  "description": "Searches the internet for the latest AI news, tech developments, and automation trends relevant to the given topic; returns structured source data with URLs, key excerpts, and publication dates.",
+  "agent_type": "json",
+  "accessor": "json",
+  "is_manager": false,
+  "response_schema": {
+    "topic": "string",
+    "sources": [
+      {
+        "title": "string",
+        "url": "string",
+        "excerpt": "string",
+        "date": "string",
+        "relevance": "string"
+      }
+    ],
+    "search_summary": "string"
+  },
+  "example_response": {
+    "topic": "Latest developments in AI agents",
+    "sources": [
+      {
+        "title": "AI Agents Are Transforming Enterprise Workflows",
+        "url": "https://example.com/ai-agents-enterprise",
+        "excerpt": "Enterprise adoption of AI agents has surged 300% in the past quarter...",
+        "date": "2026-02-15",
+        "relevance": "Directly covers the growth of AI agent adoption in enterprise settings"
+      }
+    ],
+    "search_summary": "Research found 8 high-quality sources covering recent developments in AI agents across enterprise, open-source, and research domains."
+  }
+}

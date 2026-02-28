@@ -1,0 +1,50 @@
+{
+  "agent_name": "Research Coordinator",
+  "agent_id": "69a269f1ad98307a3fb278c1",
+  "description": "Coordinates the research workflow -- routes the user's topic to the Web Research Agent, passes gathered sources to the Report Synthesis Agent, and aggregates the final cited report for delivery.",
+  "agent_type": "json",
+  "accessor": "json",
+  "is_manager": true,
+  "managed_agents": [
+    {
+      "agent_id": "69a269e2bac1ad931335b1fa",
+      "name": "Web Research Agent"
+    },
+    {
+      "agent_id": "69a269e2e558069e826f03a9",
+      "name": "Report Synthesis Agent"
+    }
+  ],
+  "response_schema": {
+    "report_title": "string",
+    "executive_summary": "string",
+    "key_findings": ["string"],
+    "actionable_insights": ["string"],
+    "citations": [
+      {
+        "title": "string",
+        "url": "string",
+        "date": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "report_title": "AI Agents: The Next Frontier in Enterprise Automation",
+    "executive_summary": "The AI agent landscape has seen remarkable growth in early 2026...",
+    "key_findings": [
+      "Enterprise AI agent adoption has increased by 300% since Q3 2025",
+      "Open-source agent frameworks now rival proprietary solutions in capability"
+    ],
+    "actionable_insights": [
+      "Organizations should evaluate multi-agent orchestration platforms for complex workflows",
+      "Investing in agent monitoring and observability tools will be critical as deployments scale"
+    ],
+    "citations": [
+      {
+        "title": "AI Agents Are Transforming Enterprise Workflows",
+        "url": "https://example.com/ai-agents-enterprise",
+        "date": "2026-02-15"
+      }
+    ]
+  }
+}

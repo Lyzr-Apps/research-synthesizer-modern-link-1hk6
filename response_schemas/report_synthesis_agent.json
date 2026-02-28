@@ -1,0 +1,40 @@
+{
+  "agent_name": "Report Synthesis Agent",
+  "agent_id": "69a269e2e558069e826f03a9",
+  "description": "Synthesizes research findings into a structured executive summary with key findings as bullet points, actionable insights, and properly formatted citations linking back to original sources.",
+  "agent_type": "json",
+  "accessor": "json",
+  "is_manager": false,
+  "response_schema": {
+    "report_title": "string",
+    "executive_summary": "string",
+    "key_findings": ["string"],
+    "actionable_insights": ["string"],
+    "citations": [
+      {
+        "title": "string",
+        "url": "string",
+        "date": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "report_title": "AI Agents: The Next Frontier in Enterprise Automation",
+    "executive_summary": "The AI agent landscape has seen remarkable growth in early 2026, with enterprise adoption rates climbing sharply...",
+    "key_findings": [
+      "Enterprise AI agent adoption has increased by 300% since Q3 2025",
+      "Open-source agent frameworks now rival proprietary solutions in capability"
+    ],
+    "actionable_insights": [
+      "Organizations should evaluate multi-agent orchestration platforms for complex workflows",
+      "Investing in agent monitoring and observability tools will be critical as deployments scale"
+    ],
+    "citations": [
+      {
+        "title": "AI Agents Are Transforming Enterprise Workflows",
+        "url": "https://example.com/ai-agents-enterprise",
+        "date": "2026-02-15"
+      }
+    ]
+  }
+}
